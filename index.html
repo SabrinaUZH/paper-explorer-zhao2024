@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Explorer · Antimicrobial resistance in food animals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F4; --card:#FFFFFF; --ink:#1D2125; --muted:#5D6570; --rule:#E7E2D9; --grid:#EEEAE3; --soft:#F3F0EA;
+  --a:#008C7E; --b:#C0562B; --c:#6C5BC7; --a-t:#BFE2DE; --b-t:#EFD5CA; --c-t:#DAD6F1;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--c)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header.hero{padding:56px 0 36px;border-bottom:1px solid var(--rule)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.palette{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.palette button{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 11px 5px 7px;font:inherit;color:var(--ink);cursor:pointer}
+.palette button[aria-pressed="true"]{border-color:var(--ink)}
+.sw{display:inline-flex}.sw i{width:11px;height:11px;border-radius:50%;margin-right:-3px;border:1.5px solid var(--card)}
+h1{font:600 clamp(34px,5vw,56px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 18px;max-width:22ch}
+.standfirst{font-size:19px;color:var(--muted);max-width:60ch;margin:0}
+.hero-art{display:flex;gap:18px;margin-top:34px;align-items:flex-end;flex-wrap:wrap}
+.hero-art svg{width:54px;height:54px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(250,248,244,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:26px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:14px}
+nav.toc a{text-decoration:none;color:var(--muted);white-space:nowrap}
+nav.toc a:hover{color:var(--ink)}
+section{padding:72px 0 24px}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:28px}
+.sec-num{font:400 15px var(--serif);color:var(--c);padding-top:10px}
+h2{font:600 32px/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+h3{font:600 21px/1.25 var(--serif);margin:0 0 6px}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:28px}
+.paper{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.paper .ptitle{font:600 23px/1.3 var(--serif);margin:0 0 12px}
+.meta{font-size:14.5px;color:var(--muted);margin:3px 0}
+.meta b{color:var(--ink);font-weight:500}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin:12px 6px 0 0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--accent,var(--c))}
+.stat .n{font:600 42px/1 var(--serif);letter-spacing:-.02em;margin:6px 0 10px}
+.stat p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.stat .src{display:block;margin-top:10px;font-size:11.5px;color:var(--muted);opacity:.8}
+.prose{max-width:66ch}
+.prose p{margin:0 0 16px}
+.oneliner{border-left:3px solid var(--c);padding:6px 0 6px 18px;font:400 19px/1.5 var(--serif);margin:24px 0 0}
+.twocol{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+dl.terms{margin:0}
+dl.terms dt{font-weight:600;font-size:14.5px;margin-top:14px}
+dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.analogy{display:block;margin-top:4px;font-style:italic}
+.abstract-box{padding:18px}
+.abstract-box svg{width:100%;height:auto;display:block;border-radius:10px}
+.btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font:500 14px var(--sans);cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.chart{margin-bottom:28px}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.q{font-size:14px;color:var(--muted);margin:0}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--soft)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.slider{display:flex;align-items:center;gap:10px}
+.slider input{accent-color:var(--c);width:150px}
+.presets button{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:3px 8px;font:500 12.5px var(--sans);cursor:pointer;color:var(--muted)}
+.readout{font:400 18px/1.4 var(--serif);margin:4px 0 8px}
+.readout b{font-weight:600}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:0 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.caption{font-size:13.5px;color:var(--muted);margin:12px 0 0;max-width:80ch}
+.caption em{font-style:normal;opacity:.85}
+svg.plot{width:100%;height:auto;display:block;overflow:visible}
+svg.plot text{font-family:var(--sans)}
+details.tbl{margin-top:12px;font-size:13.5px}
+details.tbl summary{cursor:pointer;color:var(--muted)}
+table{border-collapse:collapse;margin-top:10px;width:100%;max-width:640px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:12.5px;color:var(--muted)}
+.net{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.netinfo{background:var(--soft);border-radius:12px;padding:16px 18px;font-size:14.5px;min-height:92px}
+.netinfo b{font-weight:600}
+ol.why{padding-left:20px;margin:16px 0 0}
+ol.why li{margin-bottom:10px;font-size:14.5px}
+.caution{font-size:13.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+.next{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:16px}
+.bignum{font:600 64px/1 var(--serif);color:var(--accent,var(--a))}
+.meter{height:12px;border-radius:999px;background:var(--grid);overflow:hidden;margin:10px 0 14px;display:flex;gap:2px}
+.meter span{display:block;height:100%;border-radius:999px;transition:width .4s}
+.note{font-size:14px;color:var(--muted)}
+ul.lim{padding-left:20px;margin:0}
+ul.lim li{margin-bottom:8px}
+footer{border-top:1px solid var(--rule);margin-top:56px;padding:36px 0 60px;font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:90ch}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:8px 11px;border-radius:8px;max-width:270px;opacity:0;transition:opacity .12s;z-index:50}
+#tip b{font-weight:600}
+.hit{cursor:pointer}
+@media (max-width:860px){
+  .paper,.twocol,.net{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec-head{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">Paper explorer · Nature Communications · 2024</div>
+      <div class="palette" role="group" aria-label="Colour palette">
+        <span>Colour palette:</span>
+        <button data-pal="meadow" aria-pressed="true"><span class="sw"><i style="background:#008C7E"></i><i style="background:#C0562B"></i><i style="background:#6C5BC7"></i></span>Meadow</button>
+        <button data-pal="harvest" aria-pressed="false"><span class="sw"><i style="background:#1A73A8"></i><i style="background:#C9771A"></i><i style="background:#B0457A"></i></span>Harvest</button>
+        <button data-pal="pasture" aria-pressed="false"><span class="sw"><i style="background:#1F8A70"></i><i style="background:#D9603B"></i><i style="background:#7B61C4"></i></span>Pasture</button>
+      </div>
+    </div>
+    <h1>When bacteria resist one drug, they tend to resist the others too</h1>
+    <p class="standfirst">A plain-language guide to a global study of drug-resistant bacteria in farm animals, and what it means that resistance to different antibiotics rises and falls together.</p>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#glance">01 · At a glance</a><a href="#abstract">02 · Visual abstract</a><a href="#explore">03 · Explore the data</a><a href="#limits">04 · Limitations</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="glance">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>The paper at a glance</h2></div></div>
+  <div class="paper">
+    <div class="card">
+      <p class="ptitle">Global surveillance of antimicrobial resistance in food animals using priority drugs maps</p>
+      <p class="meta"><b>Cheng Zhao, Yu Wang, Ranya Mulchandani &amp; Thomas P. Van Boeckel</b></p>
+      <p class="meta">Health Geography and Policy Group, ETH Zürich (with the One Health Trust, Washington DC, and Université Libre de Bruxelles)</p>
+      <p class="meta"><i>Nature Communications</i> 15, 763 (2024) · <a href="https://doi.org/10.1038/s41467-024-45111-7" target="_blank" rel="noopener">doi:10.1038/s41467-024-45111-7</a></p>
+      <span class="tag">Open access · CC BY 4.0</span><span class="tag">2000–2019</span><span class="tag">Low- &amp; middle-income countries</span>
+    </div>
+    <div class="card" style="background:var(--soft);border-color:transparent">
+      <p class="oneliner" style="margin:0"><b>In one sentence:</b> where bacteria on farms already resist one antibiotic, they very likely resist others too, so resistance maps should be read drug by drug and region by region.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat" style="--accent:var(--a)"><div class="n">1,088</div><p>surveys of bacteria from healthy farm animals in low- and middle-income countries, published 2000–2019</p><span class="src">Abstract; Methods p.7</span></div>
+    <div class="stat" style="--accent:var(--b)"><div class="n">59%</div><p>average share of <i>E. coli</i> samples resistant to tetracycline, the highest of the seven drugs (54% for <i>Salmonella</i>)</p><span class="src">Results p.2</span></div>
+    <div class="stat" style="--accent:var(--c)"><div class="n">6 of 7</div><p>drugs where resistance rose significantly between 2000 and 2019; tetracycline was the exception (p = 0.061)</p><span class="src">Results p.2; Fig. 1</span></div>
+    <div class="stat" style="--accent:var(--ink)"><div class="n">All positive</div><p>every pairing of the seven drugs: where resistance to one drug was higher, resistance to the other was higher too</p><span class="src">Discussion p.5</span></div>
+  </div>
+
+  <div class="twocol">
+    <div class="prose">
+      <h3>Summary</h3>
+      <p>Most of the antibiotics sold in the world (73%) are given to animals raised for food, not to people. When bacteria in those animals become resistant, the drugs stop working for the animals, and resistant bacteria may also reach humans. Rich countries have tracked this for decades, but most low- and middle-income countries have no routine monitoring.</p>
+      <p>The authors gathered 1,088 published surveys that tested two common gut bacteria, <i>Escherichia coli</i> and <i>Salmonella</i> (non-typhoidal), from chickens, cattle, pigs and sheep. They looked at resistance to seven antibiotics, each standing for a medically important drug family. Using a mapping model, they estimated resistance in every 10 × 10 km square of land and predicted which drug is most likely to cross 50% resistance next in each place.</p>
+      <p>Their central observation is that resistance travels in packs. Across all 1,088 surveys, resistance to every drug was positively linked to resistance to every other drug. That pattern was the single most useful clue for predicting which drug would fail next, more useful than climate, farming intensity or antibiotic sales.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">Key terms</h3>
+      <dl class="terms">
+        <dt>Antimicrobial resistance (AMR)</dt><dd>When bacteria survive a drug that used to kill them.</dd>
+        <dt>Point-prevalence survey</dt><dd>A one-off snapshot study: sample animals in one place at one time, and count what share of the bacteria resist each drug.</dd>
+        <dt>Co-resistance</dt><dd>Bacteria resisting two or more drugs at the same time.<span class="analogy">Like a burglar who carries a full set of keys, a bacterium that has picked up one resistance gene often carries others on the same piece of DNA.</span></dd>
+        <dt>Low- and middle-income countries (LMICs)</dt><dd>The World Bank's grouping of countries below high-income level; this study covers them only.</dd>
+        <dt>Hotspot</dt><dd>An area where resistance is among the highest 5% of all mapped squares (for a single drug), or where 3 or more of the 7 drugs exceed 50% resistance.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="abstract">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>The study in one picture</h2><p class="lede">A single-page summary you can download and drop into slides or a poster.</p></div></div>
+  <div class="card abstract-box">
+    <div id="abstractHolder"></div>
+  </div>
+  <div class="btnrow">
+    <button class="btn" id="dlSvg">Download SVG</button>
+    <button class="btn ghost" id="dlPng">Download PNG</button>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="explore">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>Explore the data</h2><p class="lede">Three interactive charts built only from numbers printed in the paper. Hover or tap any bar for details; every chart has a table view.</p></div></div>
+
+  <!-- Chart A -->
+  <div class="card chart">
+    <div class="chart-head">
+      <div><h3>How common is resistance?</h3><p class="q">How often are farm bacteria resistant to each drug?</p></div>
+      <div class="controls">
+        <div class="seg" id="bugSeg">
+          <button data-v="ec" aria-pressed="true"><i>E. coli</i></button>
+          <button data-v="sa" aria-pressed="false"><i>Salmonella</i></button>
+          <button data-v="both" aria-pressed="false">Compare both</button>
+        </div>
+        <div class="slider"><label for="thr">Critical level</label><input type="range" id="thr" min="10" max="70" step="1" value="50"><b id="thrVal">50%</b></div>
+        <div class="presets"><button data-t="10">10%</button> <button data-t="25">25%</button> <button data-t="50">50%</button></div>
+      </div>
+    </div>
+    <p class="readout" id="readoutA"></p>
+    <div class="legend" id="legendA"></div>
+    <div id="chartA"></div>
+    <p class="caption">Bars show the average share of resistant samples across surveys, weighted by survey size, 2000–2019. Drag the slider to change the “critical level”. The paper uses 10%, 25% and 50%, and counts how many of the seven drugs exceed it (called N10, N25 and N50). Here the count is applied to the region-wide averages for illustration; the paper calculates it for each map square. <em>Source: Results, p.2.</em></p>
+    <details class="tbl"><summary>Show as table</summary><div id="tableA"></div></details>
+  </div>
+
+  <!-- Chart B -->
+  <div class="card chart">
+    <div class="chart-head">
+      <div><h3>Rising over two decades</h3><p class="q">How much did resistance change between 2000 and 2019?</p></div>
+      <div class="controls"><span>Sort:</span><div class="seg" id="sortSeg"><button data-v="paper" aria-pressed="true">Paper order</button><button data-v="size" aria-pressed="false">Largest rise first</button></div></div>
+    </div>
+    <div class="legend" id="legendB"></div>
+    <div id="chartB"></div>
+    <p class="caption">Change in resistance prevalence between 2000 and 2019, as reported in the paper (both bacteria combined). Solid bars are statistically significant rises (p &lt; 0.05); the outlined bar (tetracycline) is not. Tetracycline may have risen least because it was already the most resisted drug at the start. <em>Source: Results p.2; Fig. 1 caption, p.3.</em></p>
+    <details class="tbl"><summary>Show as table</summary><div id="tableB"></div></details>
+  </div>
+
+  <!-- Chart C -->
+  <div class="card chart">
+    <div class="chart-head"><div><h3>The key finding: resistance moves together</h3><p class="q">If bacteria resist one drug, do they resist others?</p></div></div>
+    <div class="net">
+      <div id="chartC"></div>
+      <div>
+        <div class="netinfo" id="netInfo"><b>Hover or tap a drug to see its links.</b><br>Every line is a positive correlation between two drugs across the 1,088 surveys.</div>
+        <ol class="why">
+          <li><b>Shared DNA.</b> Several resistance genes can sit on the same mobile loop of DNA (a plasmid). In pig <i>E. coli</i>, the chloramphenicol-resistance gene <i>cmlA</i> has been found on large plasmids together with the sulfonamide-resistance genes <i>sul1</i> and <i>sul3</i>. Pick up the plasmid, pick up both resistances.</li>
+          <li><b>Shared exposure.</b> Tetracyclines and sulfonamides are the antibiotics most often used in food animals, so animals frequently receive both at once.</li>
+        </ol>
+        <p class="caution"><b>A caution from the authors:</b> this is a pattern across whole populations of bacteria, not within single strains. In the lab, a bacterium becoming resistant to one drug can sometimes make it more sensitive to another.</p>
+      </div>
+    </div>
+    <p class="caption">The paper reports that all correlations were positive and names the two strongest pairs (highlighted). It does not print the full set of correlation values in the main text; those sit in the supplementary data, so all other lines are drawn at the same weight. <em>Source: Discussion, pp.5–6.</em></p>
+  </div>
+
+  <!-- Chart C2 -->
+  <div class="card chart">
+    <div class="chart-head"><div><h3>Why it matters for prediction</h3><p class="q">What best predicts which drug will cross 50% resistance next?</p></div></div>
+    <div id="chartC2"></div>
+    <p class="caption">How much prediction accuracy (AUC, where 1 = perfect and 0.5 = coin toss) dropped when each type of information was removed from the model. Bars show the range across drugs reported in the paper. Co-resistance patterns mattered most for every drug. Environmental and human factors (such as antibiotic use, pesticide use, rainfall and temperature) added almost nothing for tetracycline and ampicillin, but helped for the other five drugs. <em>Source: Results, p.3.</em></p>
+    <details class="tbl"><summary>Show as table</summary><div id="tableC2"></div></details>
+  </div>
+
+  <!-- What next -->
+  <div class="card chart">
+    <div class="chart-head">
+      <div><h3>What happens next?</h3><p class="q">Which drug is predicted to cross 50% resistance next, by region?</p></div>
+      <div class="controls"><div class="seg" id="regSeg"><button data-v="afr" aria-pressed="true">Africa &amp; South America</button><button data-v="asia" aria-pressed="false">Asia</button></div></div>
+    </div>
+    <div class="next">
+      <div class="bignum" id="nextNum">78%</div>
+      <div>
+        <div class="meter" id="nextMeter"></div>
+        <p style="margin:0 0 8px" id="nextText"></p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px"><b>Time to 50%:</b> where ampicillin is the next drug, resistance was estimated to pass 50% within 1.7 years on average; for ciprofloxacin, 12.4 years. Surveys had a median publication year of 2015, so some of these thresholds may already have been crossed.</p>
+    <p class="caption"><em>Source: Results p.2; Discussion pp.3–5.</em></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="limits">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>Limitations, in plain words</h2></div></div>
+  <div class="card">
+    <ul class="lim">
+      <li>Most countries have few surveys, so some map areas are uncertain (over 40% uncertainty in parts of western Brazil, South Sudan and North Korea).</li>
+      <li>Missing results were filled in statistically; cefotaxime was missing from half (51%) of the surveys.</li>
+      <li>Predictions assume resistance keeps rising at the same pace as 2000–2019, i.e. no new policies. They are a “do-nothing” baseline, not a forecast.</li>
+      <li>Only 7 drugs and 2 bacteria, from healthy animals, were mapped.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Cite the paper:</b> Zhao C, Wang Y, Mulchandani R, Van Boeckel TP. Global surveillance of antimicrobial resistance in food animals using priority drugs maps. <i>Nat Commun</i> 15, 763 (2024). <a href="https://doi.org/10.1038/s41467-024-45111-7" target="_blank" rel="noopener">https://doi.org/10.1038/s41467-024-45111-7</a></p>
+  <p><b>Data:</b> <a href="https://doi.org/10.6084/m9.figshare.24231622" target="_blank" rel="noopener">doi:10.6084/m9.figshare.24231622</a> · Interactive maps: <a href="https://resistancebank.org" target="_blank" rel="noopener">resistancebank.org</a></p>
+  <p><b>Licence and disclaimer:</b> The paper is published under CC BY 4.0. This explorer is an independent lay summary made for teaching; it is not produced or endorsed by the authors. Charts were redrawn from numbers in the paper's main text. Icons and illustrations are original.</p>
+</div></footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+/* ---------------- Data (all from Zhao et al. 2024, main text) ---------------- */
+const DRUGS = [
+  {k:"TET", name:"Tetracycline", fam:"tetracyclines", ec:59, ecn:745, sa:54, san:597, chg:12, p:"0.061", sig:false},
+  {k:"AMP", name:"Ampicillin", fam:"penicillins", ec:57, ecn:779, sa:46, san:632, chg:33, p:"0.00000043", sig:true},
+  {k:"SXT", name:"Sulfamethoxazole-trimethoprim", fam:"sulfonamides", ec:45, ecn:649, sa:36, san:501, chg:19, p:"0.0050", sig:true},
+  {k:"CHL", name:"Chloramphenicol", fam:"amphenicols", ec:35, ecn:656, sa:26, san:553, chg:20, p:"0.00057", sig:true},
+  {k:"CIP", name:"Ciprofloxacin", fam:"quinolones", ec:30, ecn:796, sa:26, san:624, chg:16, p:"0.0043", sig:true},
+  {k:"GEN", name:"Gentamicin", fam:"aminoglycosides", ec:28, ecn:882, sa:23, san:650, chg:11, p:"0.023", sig:true},
+  {k:"CTX", name:"Cefotaxime", fam:"3rd-gen. cephalosporins", ec:33, ecn:446, sa:19, san:334, chg:37, p:"0.00000023", sig:true}
+];
+const STRONG = [["SXT","CHL"],["SXT","TET"]];
+const AUC = [
+  {lab:"Co-resistance patterns", sub:"all 7 drugs", lo:0.224, hi:0.494, col:"c"},
+  {lab:"Environment & human factors", sub:"5 other drugs", lo:0.109, hi:0.416, col:"a"},
+  {lab:"Environment & human factors", sub:"tetracycline", lo:0.002, hi:0.002, col:"a"},
+  {lab:"Environment & human factors", sub:"ampicillin", lo:-0.003, hi:-0.003, col:"a"}
+];
+const REGIONS = {
+  afr:{pct:78, drugs:"tetracycline or ampicillin", col:"a",
+       text:"In <b>78%</b> of locations, the next drug predicted to cross 50% resistance is <b>tetracycline or ampicillin</b>. Africa had consistently lower resistance than the rest of the world for all seven drugs, possibly because it uses the least veterinary antibiotics."},
+  asia:{pct:77, drugs:"ampicillin or sulfamethoxazole-trimethoprim", col:"b",
+       text:"In <b>77%</b> of locations, the next drug predicted to cross 50% resistance is <b>ampicillin or sulfamethoxazole-trimethoprim</b>, because tetracycline resistance has already passed 50% in 83% of locations. In southern and eastern China, chloramphenicol is the predicted next drug, even though it was banned for food animals in China in 2002."}
+};
+/* ---------------- Palettes (validated with the dataviz palette checker) ---------------- */
+const PALS = {
+  meadow:{a:"#008C7E", b:"#C0562B", c:"#6C5BC7"},
+  harvest:{a:"#1A73A8", b:"#C9771A", c:"#B0457A"},
+  pasture:{a:"#1F8A70", b:"#D9603B", c:"#7B61C4"}
+};
+const INK="#1D2125", MUTED="#5D6570", RULE="#E7E2D9", GRID="#EEEAE3", SOFT="#FAF8F4";
+let P = PALS.meadow;
+function mix(hex, t){ // t = share of white
+  const n=parseInt(hex.slice(1),16), r=n>>16, g=n>>8&255, b=n&255;
+  const f=v=>Math.round(v+(255-v)*t).toString(16).padStart(2,"0");
+  return "#"+f(r)+f(g)+f(b);
+}
+function applyPalette(name){
+  P = PALS[name];
+  const s=document.documentElement.style;
+  ["a","b","c"].forEach(k=>{ s.setProperty("--"+k,P[k]); s.setProperty("--"+k+"-t",mix(P[k],.72)); });
+  document.querySelectorAll(".palette button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pal===name));
+  renderAll();
+}
+
+/* ---------------- Icons (original line art, 64x64 box) ---------------- */
+const ICON = {
+  chicken:(c,f)=>`<g fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 33 L8 22 L16 27 L14 17 L22 27"/>
+    <ellipse cx="30" cy="38" rx="17" ry="12" fill="${f}"/>
+    <path d="M40 29 L42 21 M47 29 L50 21"/>
+    <circle cx="46" cy="16" r="6.5" fill="${f}"/>
+    <path d="M41 10 q1.5 -5 4 -1.5 q2 -5 4.5 -0.5" fill="${c}"/>
+    <path d="M52.5 14.5 L58 16.8 L52.5 19"/>
+    <path d="M50 21.5 q1.5 4 -1.5 4.5"/>
+    <path d="M23 37 q8 9 17 0"/>
+    <path d="M26 50 v8 M22.5 58 h7 M34 50 v8 M30.5 58 h7"/>
+    <circle cx="47.5" cy="15" r="1.1" fill="${c}" stroke="none"/></g>`,
+  pig:(c,f)=>`<g fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 45 v10 M25 46 v9 M36 46 v9 M43 45 v10"/>
+    <path d="M10.5 31 c-4 -2.5 -6.5 1.5 -3.5 3.8 c3 2.2 0.5 6 -3.5 3.8"/>
+    <ellipse cx="30" cy="34" rx="20" ry="13" fill="${f}"/>
+    <path d="M39 23 L43 13 L47.5 24" fill="${f}"/>
+    <ellipse cx="52.5" cy="34" rx="4.2" ry="5.2" fill="${f}"/>
+    <circle cx="51.6" cy="32.6" r="0.9" fill="${c}" stroke="none"/><circle cx="53.4" cy="35.4" r="0.9" fill="${c}" stroke="none"/>
+    <circle cx="44" cy="29" r="1.2" fill="${c}" stroke="none"/></g>`,
+  cow:(c,f)=>`<g fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 43 v13 M20 43 v13 M35 43 v13 M41 43 v13"/>
+    <path d="M8.5 28 q-4 7 -2 15"/>
+    <rect x="8" y="23" width="38" height="21" rx="9" fill="${f}"/>
+    <path d="M17 24 q7 3 3 11 q-7 3 -9 -4" fill="${c}" fill-opacity=".28" stroke="none"/>
+    <path d="M33 33 q6 -3 8 3 q-3 6 -8 3z" fill="${c}" fill-opacity=".28" stroke="none"/>
+    <path d="M46 14 q-1 -6 -6 -7 M55 14 q1 -6 6 -7"/>
+    <rect x="43.5" y="13" width="13" height="18" rx="5.5" fill="${f}"/>
+    <path d="M45.5 26.5 h9"/>
+    <circle cx="48" cy="20" r="1.1" fill="${c}" stroke="none"/><circle cx="52.5" cy="20" r="1.1" fill="${c}" stroke="none"/></g>`,
+  sheep:(c,f)=>`<g fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 44 v12 M26 45 v11 M37 45 v11 M43 44 v12"/>
+    ${[[18,30],[26,26],[35,26],[42,31],[16,39],[25,41],[34,41],[42,39],[30,33]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${f}"/>`).join("")}
+    <circle cx="30" cy="34" r="9" fill="${f}" stroke="none"/>
+    <ellipse cx="51" cy="28" rx="6" ry="8" fill="${c}"/>
+    <path d="M46 24 l-5 -2.5"/>
+    <circle cx="53" cy="26" r="1" fill="#fff" stroke="none"/></g>`,
+  bact:(c,f,peri)=>`<g fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    ${peri ? `<path d="M20 22 c-2 -4 2 -6 0 -10 M32 21 c-2 -4 2 -6 0 -10 M44 22 c-2 -4 2 -6 0 -10 M20 42 c-2 4 2 6 0 10 M32 43 c-2 4 2 6 0 10 M44 42 c-2 4 2 6 0 10 M52 32 c4 -3 6 3 10 0 M12 32 c-4 -3 -6 3 -10 0"/>`
+           : `<path d="M50 32 c3 -4 6 4 9 0 c2 -3 3 2 4 0 M14 30 c-3 -4 -6 2 -9 -2"/>`}
+    <rect x="12" y="21" width="40" height="22" rx="11" fill="${f}"/>
+    <circle cx="32" cy="32" r="5" stroke-dasharray="3 2"/>
+    <circle cx="22" cy="28" r="1.4" fill="${c}" stroke="none"/><circle cx="42" cy="36" r="1.4" fill="${c}" stroke="none"/><circle cx="24" cy="37" r="1.2" fill="${c}" stroke="none"/><circle cx="41" cy="27" r="1.2" fill="${c}" stroke="none"/></g>`
+};
+function icon(kind, c, f, x, y, size, extra){
+  const s=size/64;
+  return `<g transform="translate(${x},${y}) scale(${s})">${ICON[kind](c,f,extra)}</g>`;
+}
+
+/* ---------------- Tooltip ---------------- */
+const tip=document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML=html; tip.style.opacity=1; moveTip(e); }
+function moveTip(e){
+  const x=(e.clientX ?? (e.touches&&e.touches[0].clientX))+14, y=(e.clientY ?? (e.touches&&e.touches[0].clientY))+14;
+  const w=tip.offsetWidth; tip.style.left=Math.min(x, window.innerWidth-w-10)+"px"; tip.style.top=y+"px";
+}
+function hideTip(){ tip.style.opacity=0; }
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el=>{
+    el.addEventListener("mousemove",e=>showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave",hideTip);
+    el.addEventListener("click",e=>showTip(e, el.dataset.tip));
+  });
+}
+const esc=s=>s.replace(/"/g,"&quot;");
+
+/* rounded-end horizontal bar anchored at x0 */
+function hbar(x0,y,w,h,r){
+  if(w<=0) return "";
+  r=Math.min(r,w,h/2);
+  return `M${x0},${y} H${x0+w-r} Q${x0+w},${y} ${x0+w},${y+r} V${y+h-r} Q${x0+w},${y+h} ${x0+w-r},${y+h} H${x0} Z`;
+}
+
+/* ---------------- Chart A ---------------- */
+let bug="ec", thr=50;
+function renderA(){
+  const W=760, L=210, R=60, both=bug==="both";
+  const rowH= both?46:38, top=34, H=top+DRUGS.length*rowH+30;
+  const max=80, x=v=>L+(W-L-R)*v/max;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of average resistance prevalence by drug">`;
+  [0,20,40,60,80].forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-8}" y2="${H-26}" stroke="${GRID}"/><text x="${x(t)}" y="${H-8}" font-size="12" fill="${MUTED}" text-anchor="middle">${t}%</text>`; });
+  const series = both?["ec","sa"]:[bug];
+  const colOf={ec:P.a, sa:P.b};
+  let count={ec:0,sa:0};
+  DRUGS.forEach((d,i)=>{
+    const y0=top+i*rowH;
+    s+=`<text x="${L-14}" y="${y0+rowH/2-3}" font-size="13.5" fill="${INK}" text-anchor="end" font-weight="500">${d.name.length>18?d.name.replace("-trimethoprim","–TMP"):d.name}</text>`;
+    s+=`<text x="${L-14}" y="${y0+rowH/2+12}" font-size="11.5" fill="${MUTED}" text-anchor="end">${d.k} · ${d.fam}</text>`;
+    const bh= both?15:20; const gap=2;
+    series.forEach((sr,j)=>{
+      const v=d[sr], n=d[sr+"n"], above=v>thr; if(above) count[sr]++;
+      const by= both? y0+ (rowH-2*bh-gap)/2 + j*(bh+gap) : y0+(rowH-bh)/2;
+      const fill= above? colOf[sr] : mix(colOf[sr],.6);
+      const bname= sr==="ec"?"<i>E. coli</i>":"<i>Salmonella</i>";
+      const t=`<b>${d.name}</b> (${d.fam})<br>${bname}: <b>${v}%</b> resistant<br>based on ${n} surveys<br>${above?"Above":"Below"} the ${thr}% critical level`;
+      s+=`<path d="${hbar(x(0),by,x(v)-x(0),bh,4)}" fill="${fill}"/>`;
+      s+=`<text x="${x(v)+6}" y="${by+bh/2+4.5}" font-size="12.5" fill="${INK}" font-weight="${above?600:400}" stroke="#fff" stroke-width="4" paint-order="stroke">${v}%</text>`;
+      s+=`<rect class="hit" x="${L-200}" y="${by-2}" width="${W-L+200}" height="${bh+4}" fill="transparent" data-tip="${esc(t)}"/>`;
+    });
+  });
+  const xt=x(thr);
+  s+=`<line x1="${xt}" x2="${xt}" y1="${top-12}" y2="${H-26}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${xt}" y="${top-18}" font-size="12" fill="${INK}" text-anchor="middle" font-weight="600">critical level ${thr}%</text>`;
+  s+=`</svg>`;
+  const el=document.getElementById("chartA"); el.innerHTML=s; bindTips(el);
+  const bn={ec:"<i>E. coli</i>", sa:"<i>Salmonella</i>"};
+  document.getElementById("readoutA").innerHTML = both
+    ? `<b>${count.ec} of 7</b> drugs are above ${thr}% resistance in ${bn.ec}, and <b>${count.sa} of 7</b> in ${bn.sa}.`
+    : `<b>${count[bug]} of 7</b> drugs are above ${thr}% resistance in ${bn[bug]}.`;
+  document.getElementById("legendA").innerHTML = both
+    ? `<span><i style="background:${P.a}"></i><em>E. coli</em></span><span><i style="background:${P.b}"></i><em>Salmonella</em></span><span><i style="background:${mix(P.a,.6)}"></i>lighter = below critical level</span>`
+    : `<span><i style="background:${colOf[bug]}"></i>above critical level</span><span><i style="background:${mix(colOf[bug],.6)}"></i>below critical level</span>`;
+  document.getElementById("thrVal").textContent=thr+"%";
+}
+function tableA(){
+  let t=`<table><tr><th>Drug</th><th>Family</th><th><i>E. coli</i> % (surveys)</th><th><i>Salmonella</i> % (surveys)</th></tr>`;
+  DRUGS.forEach(d=>t+=`<tr><td>${d.name}</td><td>${d.fam}</td><td>${d.ec}% (${d.ecn})</td><td>${d.sa}% (${d.san})</td></tr>`);
+  document.getElementById("tableA").innerHTML=t+"</table>";
+}
+
+/* ---------------- Chart B ---------------- */
+let sortB="paper";
+function renderB(){
+  const rows = sortB==="size" ? [...DRUGS].sort((a,b)=>b.chg-a.chg) : DRUGS;
+  const W=760, L=210, R=60, rowH=34, top=10, H=top+rows.length*rowH+30, max=40, x=v=>L+(W-L-R)*v/max;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of change in resistance 2000 to 2019">
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="${P.c}" stroke-width="1.6" stroke-opacity=".55"/></pattern></defs>`;
+  [0,10,20,30,40].forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H-26}" stroke="${GRID}"/><text x="${x(t)}" y="${H-8}" font-size="12" fill="${MUTED}" text-anchor="middle">+${t}%</text>`; });
+  rows.forEach((d,i)=>{
+    const y0=top+i*rowH, bh=18, by=y0+(rowH-bh)/2;
+    s+=`<text x="${L-14}" y="${by+bh/2+4.5}" font-size="13.5" fill="${INK}" text-anchor="end" font-weight="500">${d.name.replace("Sulfamethoxazole-trimethoprim","Sulfamethoxazole–TMP")}</text>`;
+    s+= d.sig ? `<path d="${hbar(x(0),by,x(d.chg)-x(0),bh,4)}" fill="${P.c}"/>`
+              : `<path d="${hbar(x(0)+1,by+1,x(d.chg)-x(0)-2,bh-2,4)}" fill="url(#hatch)" stroke="${P.c}" stroke-width="1.6"/>`;
+    s+=`<text x="${x(d.chg)+6}" y="${by+bh/2+4.5}" font-size="12.5" fill="${INK}" font-weight="600">+${d.chg}%${d.sig?"":"  <tspan font-weight='400' fill='${MUTED}'>(not significant)</tspan>"}</text>`;
+    const t=`<b>${d.name}</b><br>Change 2000–2019: <b>+${d.chg}%</b><br>p = ${d.p} · ${d.sig?"significant":"not significant"}`;
+    s+=`<rect class="hit" x="0" y="${y0}" width="${W}" height="${rowH}" fill="transparent" data-tip="${esc(t)}"/>`;
+  });
+  s+=`</svg>`;
+  const el=document.getElementById("chartB"); el.innerHTML=s; bindTips(el);
+  document.getElementById("legendB").innerHTML=`<span><i style="background:${P.c}"></i>significant rise (p &lt; 0.05)</span><span><i style="background:${mix(P.c,.75)};outline:1.5px solid ${P.c};outline-offset:-1.5px"></i>not significant</span>`;
+}
+function tableB(){
+  let t=`<table><tr><th>Drug</th><th>Change 2000–2019</th><th>p-value</th></tr>`;
+  DRUGS.forEach(d=>t+=`<tr><td>${d.name}</td><td>+${d.chg}%</td><td>${d.p}${d.sig?"":" (n.s.)"}</td></tr>`);
+  document.getElementById("tableB").innerHTML=t+"</table>";
+}
+
+/* ---------------- Chart C: network ---------------- */
+let netFocus=null;
+function netGeom(cx,cy,R){
+  return DRUGS.map((d,i)=>{ const a=-Math.PI/2+i*2*Math.PI/DRUGS.length; return {...d, x:cx+R*Math.cos(a), y:cy+R*Math.sin(a), a}; });
+}
+const isStrong=(p,q)=>STRONG.some(([u,v])=>(u===p&&v===q)||(u===q&&v===p));
+function renderC(){
+  const W=600, H=430, N=netGeom(300,215,140);
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" style="max-width:600px" role="img" aria-label="Network of positive correlations between seven drugs">`;
+  for(let i=0;i<N.length;i++) for(let j=i+1;j<N.length;j++){
+    const p=N[i], q=N[j];
+    s+=`<line data-p="${p.k}" data-q="${q.k}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke-linecap="round"/>`;
+  }
+  N.forEach(n=>{
+    const lx=n.x+Math.cos(n.a)*44, ly=n.y+Math.sin(n.a)*40;
+    const anchor = Math.abs(Math.cos(n.a))<.3?"middle":(Math.cos(n.a)>0?"start":"end");
+    s+=`<g class="hit" data-node="${n.k}" tabindex="0">
+      <circle cx="${n.x}" cy="${n.y}" r="30" fill="transparent"/>
+      <circle class="nd" cx="${n.x}" cy="${n.y}" r="24" stroke="${INK}" stroke-width="1.6"/>
+      <text class="nt" x="${n.x}" y="${n.y+4.5}" font-size="13" font-weight="600" text-anchor="middle">${n.k}</text>
+      <text x="${lx}" y="${ly+4}" font-size="12" text-anchor="${anchor}" fill="${MUTED}">${n.name.replace("Sulfamethoxazole-trimethoprim","Sulfameth.–TMP")}</text></g>`;
+  });
+  s+=`</svg>`;
+  const el=document.getElementById("chartC"); el.innerHTML=s;
+  el.querySelectorAll("[data-node]").forEach(g=>{
+    const k=g.dataset.node;
+    g.addEventListener("mouseenter",()=>setFocus(k));
+    g.addEventListener("focus",()=>setFocus(k));
+    g.addEventListener("click",()=>setFocus(netFocus===k?null:k));
+  });
+  el.querySelector("svg").addEventListener("mouseleave",()=>setFocus(null));
+  setFocus(netFocus);
+}
+function setFocus(k){
+  netFocus=k;
+  const el=document.getElementById("chartC");
+  el.querySelectorAll("line[data-p]").forEach(l=>{
+    const p=l.dataset.p,q=l.dataset.q, st=isStrong(p,q), on=!k||p===k||q===k;
+    l.setAttribute("stroke", st?P.c:(k&&on?P.a:"#CFC8BC"));
+    l.setAttribute("stroke-width", st?6:(k&&on?2.4:1.5));
+    l.setAttribute("opacity", on?1:.12);
+  });
+  el.querySelectorAll("[data-node]").forEach(g=>{
+    const f=g.dataset.node===k;
+    g.querySelector(".nd").setAttribute("fill", f?INK:"#fff");
+    g.querySelector(".nt").setAttribute("fill", f?"#fff":INK);
+  });
+  const info=document.getElementById("netInfo");
+  if(!k){ info.innerHTML=`<b>Hover or tap a drug to see its links.</b><br>Every line is a positive correlation between two drugs across the 1,088 surveys. <span style="color:${P.c};font-weight:600">Thick lines</span> are the two strongest pairs named in the paper.`; }
+  else{
+    const d=DRUGS.find(x=>x.k===k);
+    const strong=STRONG.filter(p=>p.includes(k)).map(p=>p.find(x=>x!==k));
+    const sn=strong.map(x=>DRUGS.find(y=>y.k===x).name.toLowerCase());
+    info.innerHTML=`<b>${d.name}</b> (${d.fam})<br>Positively correlated with all 6 other drugs.${strong.length?` Among the strongest links in the study: with <b>${sn.join("</b> and <b>")}</b>.`:""}`;
+  }
+}
+
+/* ---------------- Chart C2: AUC ranges ---------------- */
+function renderC2(){
+  const W=760, L=250, R=70, rowH=44, top=24, H=top+AUC.length*rowH+30, lo=-0.05, hi=0.55, x=v=>L+(W-L-R)*(v-lo)/(hi-lo);
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Range chart of drop in prediction accuracy">`;
+  [0,0.1,0.2,0.3,0.4,0.5].forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-6}" y2="${H-26}" stroke="${t===0?"#BDB6AA":GRID}" stroke-width="${t===0?1.4:1}"/><text x="${x(t)}" y="${H-8}" font-size="12" fill="${MUTED}" text-anchor="middle">${t.toFixed(1)}</text>`; });
+  s+=`<text x="${x(0.55)}" y="${top-10}" font-size="11.5" fill="${MUTED}" text-anchor="end">drop in accuracy (AUC) when removed →</text>`;
+  AUC.forEach((r,i)=>{
+    const y=top+i*rowH+rowH/2, col=P[r.col];
+    s+=`<text x="${L-14}" y="${y-2}" font-size="13.5" fill="${INK}" text-anchor="end" font-weight="500">${r.lab}</text><text x="${L-14}" y="${y+14}" font-size="11.5" fill="${MUTED}" text-anchor="end">${r.sub}</text>`;
+    let lbl;
+    if(r.lo===r.hi){ s+=`<circle cx="${x(r.lo)}" cy="${y}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>`; lbl=`${r.lo.toFixed(3)}`; s+=`<text x="${x(r.lo)+12}" y="${y+4.5}" font-size="12.5" fill="${INK}" font-weight="600">${lbl}</text>`; }
+    else { s+=`<rect x="${x(r.lo)}" y="${y-7}" width="${x(r.hi)-x(r.lo)}" height="14" rx="7" fill="${col}"/>`; lbl=`${r.lo.toFixed(3)} to ${r.hi.toFixed(3)}`; s+=`<text x="${x(r.hi)+8}" y="${y+4.5}" font-size="12.5" fill="${INK}" font-weight="600">${r.hi.toFixed(3)}</text><text x="${x(r.lo)-8}" y="${y+4.5}" font-size="12.5" fill="${INK}" text-anchor="end">${r.lo.toFixed(3)}</text>`; }
+    const t=`<b>${r.lab}</b> (${r.sub})<br>Drop in AUC when removed: <b>${lbl}</b>`;
+    s+=`<rect class="hit" x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="transparent" data-tip="${esc(t)}"/>`;
+  });
+  s+=`</svg>`;
+  const el=document.getElementById("chartC2"); el.innerHTML=s; bindTips(el);
+  let t=`<table><tr><th>Information removed</th><th>Drugs</th><th>Drop in AUC</th></tr>`;
+  AUC.forEach(r=>t+=`<tr><td>${r.lab}</td><td>${r.sub}</td><td>${r.lo===r.hi?r.lo:r.lo+" to "+r.hi}</td></tr>`);
+  document.getElementById("tableC2").innerHTML=t+"</table>";
+}
+
+/* ---------------- What next ---------------- */
+let reg="afr";
+function renderNext(){
+  const r=REGIONS[reg], col=P[r.col];
+  const num=document.getElementById("nextNum"); num.textContent=r.pct+"%"; num.style.color=col;
+  document.getElementById("nextMeter").innerHTML=`<span style="width:${r.pct}%;background:${col}"></span><span style="flex:1;background:${GRID}"></span>`;
+  document.getElementById("nextText").innerHTML=r.text;
+}
+
+/* ---------------- Hero icons ---------------- */
+function renderHero(){
+  const items=[["chicken",P.b],["pig",P.c],["cow",P.a],["sheep",INK],["bact",P.a],["bact",P.b,true]];
+  document.getElementById("heroArt").innerHTML = items.map(([k,c,x])=>`<svg viewBox="0 0 64 64">${ICON[k](c,mix(c==INK?"#9AA0A6":c,.85),x)}</svg>`).join("");
+}
+
+/* ---------------- Visual abstract ---------------- */
+function wrapText(x,y,lines,size,fill,weight,family,lh){
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight||400}" font-family="${family||SANS}">`+
+    lines.map((l,i)=>`<tspan x="${x}" dy="${i?lh||size*1.35:0}">${l}</tspan>`).join("")+`</text>`;
+}
+const SERIF="Georgia, 'Times New Roman', serif", SANS="Helvetica, Arial, sans-serif";
+function abstractSVG(){
+  const W=1200,H=720, pw=252, xs=[48,330,612,894], py=128, ph=482;
+  const A=P.a,B=P.b,C=P.c;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${SANS}">
+  <rect width="${W}" height="${H}" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="${W}" height="6" fill="${C}"/>
+  <text x="48" y="50" font-size="12.5" letter-spacing="2" fill="${MUTED}" font-weight="700">VISUAL ABSTRACT  ·  NATURE COMMUNICATIONS 2024</text>
+  <text x="48" y="92" font-size="30" fill="${INK}" font-family="${SERIF}" font-weight="700">When bacteria on farms resist one antibiotic, they tend to resist others too</text>`;
+  xs.forEach((x,i)=>{
+    s+=`<rect x="${x}" y="${py}" width="${pw}" height="${ph}" rx="16" fill="${SOFT}" stroke="${RULE}"/>`;
+    s+=`<circle cx="${x+28}" cy="${py+30}" r="13" fill="${INK}"/><text x="${x+28}" y="${py+35}" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">${i+1}</text>`;
+    if(i<3) s+=`<path d="M${x+pw+9} ${py+ph/2-9} l8 9 l-8 9" fill="none" stroke="${MUTED}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  const titles=["Where the data came from","What was tested","Key finding","Why it matters"];
+  xs.forEach((x,i)=>{ s+=`<text x="${x+50}" y="${py+35}" font-size="15" font-weight="700" fill="${INK}">${titles[i]}</text>`; });
+
+  /* Panel 1 */
+  let x=xs[0];
+  s+=`<text x="${x+24}" y="${py+112}" font-size="58" font-family="${SERIF}" font-weight="700" fill="${A}">1,088</text>`;
+  s+=wrapText(x+24,py+140,["surveys · 2000–2019","low- and middle-income countries"],13.5,MUTED);
+  const an=[["chicken","Poultry",570,B],["cow","Cattle",409,A],["pig","Pigs",303,C],["sheep","Sheep",89,INK]];
+  an.forEach(([k,lab,n,c],j)=>{
+    const ix=x+22+(j%2)*114, iy=py+184+Math.floor(j/2)*128;
+    s+=`<rect x="${ix-4}" y="${iy-6}" width="104" height="116" rx="12" fill="#fff" stroke="${RULE}"/>`;
+    s+=icon(k,c,mix(c===INK?"#8C9399":c,.86),ix+18,iy,62);
+    s+=`<text x="${ix+48}" y="${iy+82}" font-size="20" font-weight="700" fill="${INK}" text-anchor="middle">${n}</text>`;
+    s+=`<text x="${ix+48}" y="${iy+100}" font-size="12" fill="${MUTED}" text-anchor="middle">${lab}</text>`;
+  });
+  s+=wrapText(x+24,py+452,["Some surveys sampled more","than one species."],11.5,MUTED);
+
+  /* Panel 2 */
+  x=xs[1];
+  s+=icon("bact",A,mix(A,.82),x+30,py+56,74);
+  s+=icon("bact",B,mix(B,.82),x+146,py+56,74,true);
+  s+=`<text x="${x+67}" y="${py+142}" font-size="13" font-style="italic" fill="${INK}" text-anchor="middle" font-weight="700">E. coli</text>`;
+  s+=`<text x="${x+183}" y="${py+142}" font-size="13" font-style="italic" fill="${INK}" text-anchor="middle" font-weight="700">Salmonella</text>`;
+  s+=`<text x="${x+126}" y="${py+170}" font-size="12.5" fill="${MUTED}" text-anchor="middle">× 7 antibiotics · average resistance</text>`;
+  const sx0=x+62, sx1=x+228, sv=v=>sx0+(sx1-sx0)*v/70;
+  const ry0=py+196;
+  s+=`<line x1="${sv(50)}" x2="${sv(50)}" y1="${ry0-12}" y2="${ry0+6*34+12}" stroke="${INK}" stroke-dasharray="3 3"/>`;
+  DRUGS.forEach((d,j)=>{
+    const y=ry0+j*34;
+    s+=`<line x1="${sx0}" x2="${sx1}" y1="${y}" y2="${y}" stroke="${GRID}" stroke-width="1"/>`;
+    s+=`<text x="${x+22}" y="${y+4.5}" font-size="12" font-weight="700" fill="${INK}">${d.k}</text>`;
+    s+=`<line x1="${sv(d.sa)}" x2="${sv(d.ec)}" y1="${y}" y2="${y}" stroke="#BDB6AA" stroke-width="2.5"/>`;
+    s+=`<circle cx="${sv(d.sa)}" cy="${y}" r="6" fill="${B}" stroke="#fff" stroke-width="2"/>`;
+    s+=`<circle cx="${sv(d.ec)}" cy="${y}" r="6" fill="${A}" stroke="#fff" stroke-width="2"/>`;
+  });
+  const ay=ry0+6*34+30;
+  s+=`<text x="${sx0}" y="${ay}" font-size="11" fill="${MUTED}" text-anchor="middle">0%</text><text x="${sv(50)}" y="${ay}" font-size="11" fill="${INK}" text-anchor="middle" font-weight="700">50%</text><text x="${sx1}" y="${ay}" font-size="11" fill="${MUTED}" text-anchor="middle">70%</text>`;
+  s+=`<circle cx="${x+30}" cy="${ay+22}" r="5" fill="${A}"/><text x="${x+40}" y="${ay+26}" font-size="11.5" font-style="italic" fill="${INK}">E. coli</text><circle cx="${x+100}" cy="${ay+22}" r="5" fill="${B}"/><text x="${x+110}" y="${ay+26}" font-size="11.5" font-style="italic" fill="${INK}">Salmonella</text>`;
+
+  /* Panel 3 */
+  x=xs[2];
+  s+=`<text x="${x+24}" y="${py+80}" font-size="23" font-family="${SERIF}" font-weight="700" fill="${C}">Resistance moves</text>`;
+  s+=`<text x="${x+24}" y="${py+108}" font-size="23" font-family="${SERIF}" font-weight="700" fill="${C}">together</text>`;
+  s+=wrapText(x+24,py+134,["Across all 1,088 surveys, every","pair of drugs was positively correlated."],12.5,MUTED);
+  const N=netGeom(x+126,py+266,82);
+  for(let i=0;i<N.length;i++) for(let j=i+1;j<N.length;j++){
+    const p=N[i],q=N[j],st=isStrong(p.k,q.k);
+    s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${st?C:"#CFC8BC"}" stroke-width="${st?6:1.4}" stroke-linecap="round"/>`;
+  }
+  N.forEach(n=>{ s+=`<circle cx="${n.x}" cy="${n.y}" r="17" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text x="${n.x}" y="${n.y+4}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${INK}">${n.k}</text>`; });
+  s+=`<line x1="${x+24}" x2="${x+50}" y1="${py+386}" y2="${py+386}" stroke="${C}" stroke-width="6" stroke-linecap="round"/>`;
+  s+=wrapText(x+60,py+381,["Strongest: SXT with CHL,","and SXT with TET"],12,INK,600);
+  /* plasmid */
+  const px=x+42, pyy=py+446;
+  s+=`<circle cx="${px}" cy="${pyy}" r="17" fill="none" stroke="#CFC8BC" stroke-width="5"/>`;
+  s+=`<circle cx="${px}" cy="${pyy}" r="17" fill="none" stroke="${A}" stroke-width="5" stroke-dasharray="20 87" transform="rotate(-90 ${px} ${pyy})"/>`;
+  s+=`<circle cx="${px}" cy="${pyy}" r="17" fill="none" stroke="${B}" stroke-width="5" stroke-dasharray="18 89" stroke-dashoffset="-36" transform="rotate(-90 ${px} ${pyy})"/>`;
+  s+=`<circle cx="${px}" cy="${pyy}" r="17" fill="none" stroke="${C}" stroke-width="5" stroke-dasharray="16 91" stroke-dashoffset="-70" transform="rotate(-90 ${px} ${pyy})"/>`;
+  s+=wrapText(x+70,pyy-4,["Genes for several drugs can","share one plasmid (DNA loop)"],11.5,MUTED);
+
+  /* Panel 4 */
+  x=xs[3];
+  s+=wrapText(x+24,py+76,["Co-resistance was the best","clue to which drug fails next."],14,INK,700);
+  s+=`<text x="${x+24}" y="${py+128}" font-size="11.5" fill="${MUTED}">Drop in accuracy (AUC) when removed</text>`;
+  const ax0=x+24, ax1=x+228, av=v=>ax0+(ax1-ax0)*v/0.5;
+  [["Co-resistance",0.224,0.494,C],["Environment & human",0.109,0.416,A]].forEach(([lab,lo,hi,c],j)=>{
+    const y=py+156+j*46;
+    s+=`<text x="${ax0}" y="${y}" font-size="12" fill="${INK}" font-weight="600">${lab}</text>`;
+    s+=`<rect x="${ax0}" y="${y+8}" width="${ax1-ax0}" height="12" rx="6" fill="${GRID}"/>`;
+    s+=`<rect x="${av(lo)}" y="${y+8}" width="${av(hi)-av(lo)}" height="12" rx="6" fill="${c}"/>`;
+    s+=`<text x="${ax1}" y="${y}" font-size="11.5" fill="${MUTED}" text-anchor="end">${lo}–${hi}</text>`;
+  });
+  s+=wrapText(x+24,py+238,["Environment & human: 5 of 7 drugs;","~0 for TET and AMP"],11,MUTED);
+  s+=`<line x1="${x+24}" x2="${x+228}" y1="${py+286}" y2="${py+286}" stroke="${RULE}"/>`;
+  s+=`<text x="${x+24}" y="${py+314}" font-size="14" font-weight="700" fill="${INK}">Next drug to pass 50%</text>`;
+  [["Africa & S. America",78,"TET or AMP",A],["Asia",77,"AMP or SXT",B]].forEach(([lab,pct,dr,c],j)=>{
+    const y=py+346+j*62;
+    s+=`<text x="${x+24}" y="${y}" font-size="12.5" fill="${INK}" font-weight="600">${lab}</text>`;
+    s+=`<text x="${x+228}" y="${y}" font-size="12.5" fill="${INK}" text-anchor="end" font-weight="700">${pct}%</text>`;
+    s+=`<rect x="${x+24}" y="${y+8}" width="204" height="12" rx="6" fill="${GRID}"/><rect x="${x+24}" y="${y+8}" width="${204*pct/100}" height="12" rx="6" fill="${c}"/>`;
+    s+=`<text x="${x+24}" y="${y+38}" font-size="11.5" fill="${MUTED}">of locations: ${dr}</text>`;
+  });
+
+  /* footer */
+  s+=`<line x1="48" x2="1152" y1="644" y2="644" stroke="${RULE}"/>`;
+  s+=`<text x="48" y="670" font-size="12" fill="${MUTED}">Zhao, Wang, Mulchandani &amp; Van Boeckel · Nature Communications 15:763 (2024) · doi:10.1038/s41467-024-45111-7 · CC BY 4.0</text>`;
+  s+=`<text x="48" y="690" font-size="11" fill="${MUTED}">TET tetracycline · AMP ampicillin · SXT sulfamethoxazole-trimethoprim · CHL chloramphenicol · CIP ciprofloxacin · GEN gentamicin · CTX cefotaxime</text>`;
+  s+=`<text x="1152" y="690" font-size="11" fill="${MUTED}" text-anchor="end">Independent lay summary · original illustrations</text>`;
+  return s+`</svg>`;
+}
+function renderAbstract(){ document.getElementById("abstractHolder").innerHTML=abstractSVG(); }
+function download(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+document.getElementById("dlSvg").onclick=()=>download(new Blob([abstractSVG()],{type:"image/svg+xml"}),"visual-abstract-zhao-2024.svg");
+document.getElementById("dlPng").onclick=()=>{
+  const img=new Image(), url=URL.createObjectURL(new Blob([abstractSVG()],{type:"image/svg+xml"}));
+  img.onload=()=>{ const cv=document.createElement("canvas"); cv.width=2400; cv.height=1440; const g=cv.getContext("2d"); g.drawImage(img,0,0,2400,1440); URL.revokeObjectURL(url); cv.toBlob(b=>download(b,"visual-abstract-zhao-2024.png"),"image/png"); };
+  img.src=url;
+};
+
+/* ---------------- Controls ---------------- */
+function seg(id, cb){ document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{ document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",x===b)); cb(b.dataset.v); })); }
+seg("bugSeg",v=>{bug=v;renderA();});
+seg("sortSeg",v=>{sortB=v;renderB();});
+seg("regSeg",v=>{reg=v;renderNext();});
+document.getElementById("thr").addEventListener("input",e=>{thr=+e.target.value;renderA();});
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{thr=+b.dataset.t;document.getElementById("thr").value=thr;renderA();}));
+document.querySelectorAll(".palette button").forEach(b=>b.addEventListener("click",()=>applyPalette(b.dataset.pal)));
+window.addEventListener("scroll",hideTip,{passive:true});
+
+function renderAll(){ renderHero(); renderAbstract(); renderA(); renderB(); renderC(); renderC2(); renderNext(); }
+tableA(); tableB(); applyPalette("meadow");
+</script>
+</body>
+</html>
